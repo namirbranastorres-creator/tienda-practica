@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}NOVA TECH{% endblock %}</title>
+
+    <meta name="description" content="NOVA TECH - Tecnología, gaming, smartphones, televisores y más.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <div class="demo-bar">
+        SITIO DE PRÁCTICA · Productos y precios ficticios · Sin compras reales
+    </div>
+
+    <header class="header">
+        <div class="container nav">
+
+            <a class="brand" href="{{ url_for('home') }}">
+                <span class="brand-mark">N</span>
+                <span>NOVA<span>TECH</span></span>
+            </a>
+
+            <button class="menu-btn" aria-label="Abrir menú">
+                ☰
+            </button>
+
+            <nav class="nav-links">
+
+                <a href="{{ url_for('home') }}"
+                   class="{% if request.path == '/' %}active{% endif %}">
+                    Inicio
+                </a>
+
+                <a href="{{ url_for('products') }}"
+                   class="{% if request.path.startswith('/productos') %}active{% endif %}">
+                    Productos
+                </a>
+
+                <a href="#footer">
+                    Nosotros
+                </a>
+
+            </nav>
+
+            <a class="nav-cta"
+               href="{{ url_for('products') }}">
+                Explorar tienda <span>→</span>
+            </a>
+
+        </div>
+    </header>
+
+    <main>
+
+        {% block content %}
+        {% endblock %}
+
+    </main>
+
+    <footer id="footer" class="footer">
+
+        <div class="container footer-grid">
+
+            <div>
+
+                <a class="brand footer-brand"
+                   href="{{ url_for('home') }}">
+
+                    <span class="brand-mark">N</span>
+
+                    <span>
+                        NOVA<span>TECH</span>
+                    </span>
+
+                </a>
+
+                <p>
+                    Proyecto de práctica enfocado en crear
+                    una experiencia de tienda tecnológica
+                    moderna y profesional.
+                </p>
+
+            </div>
+
+            <div>
+
+                <h4>Tienda</h4>
+
+                <a href="{{ url_for('products') }}">
+                    Todos los productos
+                </a>
+
+                <a href="{{ url_for('products') }}">
+                    Ofertas
+                </a>
+
+                <a href="{{ url_for('products') }}">
+                    Destacados
+                </a>
+
+            </div>
+
+            <div>
+
+                <h4>Ayuda</h4>
+
+                <a href="#footer">
+                    Contacto
+                </a>
+
+                <a href="#footer">
+                    Preguntas frecuentes
+                </a>
+
+                <a href="#footer">
+                    Información
+                </a>
+
+            </div>
+
+            <div>
+
+                <h4>Instagram</h4>
+
+                <p>
+                    ¿Viste un producto que te interesa?
+                    Puedes pedir información directamente
+                    por Instagram.
+                </p>
+
+                <a class="footer-instagram"
+                   href="https://instagram.com/"
+                   target="_blank"
+                   rel="noopener">
+
+                    Ver Instagram →
+
+                </a>
+
+            </div>
+
+        </div>
+
+        <div class="container footer-bottom">
+
+            <span>
+                © 2026 NOVA TECH
+            </span>
+
+            <span>
+                Proyecto educativo · No realiza ventas reales
+            </span>
+
+        </div>
+
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+
+</body>
+</html>

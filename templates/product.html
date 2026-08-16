@@ -1,0 +1,729 @@
+{% extends "base.html" %}
+
+{% block title %}{{ product.name }} · NOVA TECH{% endblock %}
+
+{% block content %}
+
+<section class="detail-page">
+
+    <div class="container">
+
+        <!-- MIGAS DE PAN -->
+        <div class="breadcrumbs">
+            <a href="{{ url_for('home') }}">Inicio</a>
+            <span>›</span>
+            <a href="{{ url_for('products') }}">Productos</a>
+            <span>›</span>
+            <strong>{{ product.name }}</strong>
+        </div>
+
+
+        <!-- PRODUCTO PRINCIPAL -->
+        <div class="product-detail-layout">
+
+            <!-- IMAGEN -->
+            <div class="product-detail-image">
+
+                <div class="detail-badge">
+                    PRODUCTO DESTACADO
+                </div>
+
+                <img
+                    src="{{ product.image }}"
+                    alt="{{ product.name }}"
+                >
+
+            </div>
+
+
+            <!-- INFORMACIÓN -->
+            <div class="product-detail-info">
+
+                <div class="detail-category">
+                    {{ product.brand }} · {{ product.category }}
+                </div>
+
+                <h1>{{ product.name }}</h1>
+
+                <div class="detail-rating">
+
+                    <span class="stars">★★★★★</span>
+
+                    <strong>{{ product.rating }}</strong>
+
+                    <span>
+                        {{ product.reviews }} reseñas
+                    </span>
+
+                </div>
+
+
+                <p class="detail-short">
+                    {{ product.short }}
+                </p>
+
+
+                <div class="detail-price">
+
+                    <strong>
+                        ${{ "{:,.0f}".format(product.price).replace(",", ".") }}
+                    </strong>
+
+                    <del>
+                        ${{ "{:,.0f}".format(product.old_price).replace(",", ".") }}
+                    </del>
+
+                    <span class="offer">
+                        OFERTA
+                    </span>
+
+                </div>
+
+
+                <!-- INFORMACIÓN DE DEMOSTRACIÓN -->
+                <div class="demo-information">
+
+                    <div class="demo-icon">
+                        ✓
+                    </div>
+
+                    <div>
+                        <strong>Producto de demostración</strong>
+
+                        <p>
+                            Esta tienda es un proyecto de práctica.
+                            Los productos, precios y valoraciones son ficticios.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <!-- BOTÓN -->
+                <a
+                    class="detail-main-button"
+                    href="https://instagram.com/"
+                    target="_blank"
+                    rel="noopener"
+                >
+                    Consultar producto
+                    <span>↗</span>
+                </a>
+
+
+                <!-- BENEFICIOS -->
+                <div class="detail-benefits">
+
+                    <div>
+                        <span>✓</span>
+                        <p>
+                            Información detallada
+                        </p>
+                    </div>
+
+                    <div>
+                        <span>✓</span>
+                        <p>
+                            Atención directa
+                        </p>
+                    </div>
+
+                    <div>
+                        <span>✓</span>
+                        <p>
+                            Catálogo actualizado
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- DESCRIPCIÓN -->
+        <div class="product-description-section">
+
+            <div class="description-main">
+
+                <div class="detail-label">
+                    DESCRIPCIÓN
+                </div>
+
+                <h2>
+                    Conoce más sobre este producto
+                </h2>
+
+                <p>
+                    {{ product.description }}
+                </p>
+
+            </div>
+
+
+            <!-- CARACTERÍSTICAS -->
+            <div class="features-box">
+
+                <div class="detail-label">
+                    CARACTERÍSTICAS
+                </div>
+
+                <h2>
+                    Lo que ofrece
+                </h2>
+
+                <div class="features-list">
+
+                    {% for feature in product.features %}
+
+                    <div class="feature-item">
+
+                        <span>✓</span>
+
+                        <p>
+                            {{ feature }}
+                        </p>
+
+                    </div>
+
+                    {% endfor %}
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- PRODUCTOS SIMILARES -->
+        <section class="similar-products">
+
+            <div class="similar-header">
+
+                <div>
+
+                    <div class="detail-label">
+                        TAMBIÉN TE PUEDE INTERESAR
+                    </div>
+
+                    <h2>
+                        Productos similares
+                    </h2>
+
+                </div>
+
+                <a href="{{ url_for('products') }}">
+                    Ver todos →
+                </a>
+
+            </div>
+
+
+            <div class="similar-grid">
+
+                {% for p in similar %}
+
+                <article class="similar-card">
+
+                    <a
+                        href="{{ url_for('product_detail', product_id=p.id) }}"
+                        class="similar-image"
+                    >
+
+                        <img
+                            src="{{ p.image }}"
+                            alt="{{ p.name }}"
+                            loading="lazy"
+                        >
+
+                    </a>
+
+                    <div class="similar-info">
+
+                        <small>
+                            {{ p.brand }} · {{ p.category }}
+                        </small>
+
+                        <h3>
+                            {{ p.name }}
+                        </h3>
+
+                        <div class="similar-rating">
+                            ★ {{ p.rating }}
+                            <span>
+                                ({{ p.reviews }})
+                            </span>
+                        </div>
+
+                        <div class="similar-bottom">
+
+                            <strong>
+                                ${{ "{:,.0f}".format(p.price).replace(",", ".") }}
+                            </strong>
+
+                            <a
+                                href="{{ url_for('product_detail', product_id=p.id) }}"
+                            >
+                                Ver detalles
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+                {% endfor %}
+
+            </div>
+
+        </section>
+
+    </div>
+
+</section>
+
+
+<style>
+
+.detail-page {
+    padding: 40px 0 100px;
+}
+
+.breadcrumbs {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 35px;
+    font-size: 12px;
+    color: #7c8999;
+}
+
+.breadcrumbs a {
+    color: #66778c;
+    text-decoration: none;
+}
+
+.breadcrumbs strong {
+    color: #12243b;
+}
+
+.product-detail-layout {
+    display: grid;
+    grid-template-columns: 1.05fr .95fr;
+    gap: 65px;
+    align-items: center;
+}
+
+.product-detail-image {
+    height: 580px;
+    border-radius: 24px;
+    overflow: hidden;
+    background: #f4f6f8;
+    position: relative;
+    box-shadow: 0 20px 55px rgba(7,26,51,.10);
+}
+
+.product-detail-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.detail-badge {
+    position: absolute;
+    z-index: 2;
+    top: 18px;
+    left: 18px;
+    background: #071a33;
+    color: white;
+    padding: 8px 12px;
+    border-radius: 30px;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: .08em;
+}
+
+.product-detail-info {
+    padding-right: 15px;
+}
+
+.detail-category {
+    color: #54708f;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+}
+
+.product-detail-info h1 {
+    color: #071a33;
+    font-size: 50px;
+    line-height: 1.05;
+    letter-spacing: -.055em;
+    margin: 14px 0;
+}
+
+.detail-rating {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 12px;
+    color: #7b8797;
+    margin-bottom: 25px;
+}
+
+.stars {
+    color: #f2a900;
+    letter-spacing: 2px;
+}
+
+.detail-short {
+    color: #687588;
+    line-height: 1.8;
+    font-size: 14px;
+    max-width: 540px;
+}
+
+.detail-price {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    margin: 28px 0;
+}
+
+.detail-price strong {
+    font-size: 30px;
+    color: #071a33;
+}
+
+.detail-price del {
+    color: #9aa6b5;
+    font-size: 13px;
+}
+
+.offer {
+    background: #eaf0ff;
+    color: #1b5cff;
+    padding: 6px 8px;
+    border-radius: 5px;
+    font-size: 9px;
+    font-weight: 800;
+}
+
+.demo-information {
+    display: flex;
+    gap: 12px;
+    background: #f6f8fb;
+    border: 1px solid #e5eaf0;
+    border-radius: 12px;
+    padding: 15px;
+    margin-bottom: 18px;
+}
+
+.demo-icon {
+    width: 27px;
+    height: 27px;
+    flex: none;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: #eaf0ff;
+    color: #1b5cff;
+    font-weight: 900;
+}
+
+.demo-information strong {
+    display: block;
+    color: #13243a;
+    font-size: 12px;
+    margin-bottom: 5px;
+}
+
+.demo-information p {
+    margin: 0;
+    color: #718095;
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+.detail-main-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    width: 100%;
+    background: #071a33;
+    color: white;
+    text-decoration: none;
+    padding: 17px;
+    border-radius: 11px;
+    font-size: 13px;
+    font-weight: 800;
+    transition: .2s;
+}
+
+.detail-main-button:hover {
+    background: #0d2a4d;
+    transform: translateY(-2px);
+}
+
+.detail-benefits {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 16px;
+}
+
+.detail-benefits div {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.detail-benefits span {
+    color: #1b5cff;
+    font-weight: 900;
+}
+
+.detail-benefits p {
+    margin: 0;
+    color: #718095;
+    font-size: 10px;
+}
+
+.product-description-section {
+    border-top: 1px solid #e5eaf0;
+    margin-top: 75px;
+    padding-top: 55px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+}
+
+.detail-label {
+    color: #54708f;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .16em;
+}
+
+.product-description-section h2,
+.similar-products h2 {
+    color: #071a33;
+    font-size: 30px;
+    letter-spacing: -.04em;
+    margin: 10px 0 18px;
+}
+
+.description-main p {
+    color: #687588;
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+.features-box {
+    border-left: 1px solid #e5eaf0;
+    padding-left: 45px;
+}
+
+.features-list {
+    display: grid;
+    gap: 9px;
+}
+
+.feature-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border: 1px solid #e5eaf0;
+    padding: 13px;
+    border-radius: 10px;
+}
+
+.feature-item span {
+    width: 27px;
+    height: 27px;
+    display: grid;
+    place-items: center;
+    flex: none;
+    border-radius: 50%;
+    background: #eaf0ff;
+    color: #1b5cff;
+    font-weight: 900;
+}
+
+.feature-item p {
+    margin: 0;
+    color: #44566c;
+    font-size: 12px;
+}
+
+.similar-products {
+    margin-top: 90px;
+}
+
+.similar-header {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    margin-bottom: 30px;
+}
+
+.similar-header h2 {
+    margin-bottom: 0;
+}
+
+.similar-header > a {
+    color: #071a33;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.similar-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.similar-card {
+    border: 1px solid #e5eaf0;
+    border-radius: 15px;
+    overflow: hidden;
+    background: white;
+    transition: .2s;
+}
+
+.similar-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 50px rgba(7,26,51,.10);
+}
+
+.similar-image {
+    display: block;
+    height: 260px;
+    overflow: hidden;
+    background: #f4f6f8;
+}
+
+.similar-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: .4s;
+}
+
+.similar-card:hover .similar-image img {
+    transform: scale(1.04);
+}
+
+.similar-info {
+    padding: 17px;
+}
+
+.similar-info small {
+    color: #8793a3;
+    font-size: 10px;
+    text-transform: uppercase;
+}
+
+.similar-info h3 {
+    color: #071a33;
+    font-size: 15px;
+    margin: 8px 0;
+}
+
+.similar-rating {
+    color: #f2a900;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.similar-rating span {
+    color: #9aa5b3;
+    font-weight: 500;
+}
+
+.similar-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 15px;
+}
+
+.similar-bottom strong {
+    color: #071a33;
+    font-size: 16px;
+}
+
+.similar-bottom a {
+    color: #1b5cff;
+    text-decoration: none;
+    font-size: 10px;
+    font-weight: 800;
+}
+
+
+@media(max-width: 900px) {
+
+    .product-detail-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .product-detail-image {
+        height: 480px;
+    }
+
+    .product-description-section {
+        grid-template-columns: 1fr;
+        gap: 45px;
+    }
+
+    .features-box {
+        border-left: 0;
+        border-top: 1px solid #e5eaf0;
+        padding-left: 0;
+        padding-top: 40px;
+    }
+
+    .similar-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+
+@media(max-width: 600px) {
+
+    .detail-page {
+        padding-top: 25px;
+    }
+
+    .product-detail-image {
+        height: 350px;
+    }
+
+    .product-detail-info h1 {
+        font-size: 38px;
+    }
+
+    .detail-price strong {
+        font-size: 24px;
+    }
+
+    .similar-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .similar-header {
+        align-items: start;
+        gap: 15px;
+    }
+
+}
+
+</style>
+
+{% endblock %}

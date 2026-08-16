@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>NOVA TECH | Tecnología</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f7fa;
+            color: #071a33;
+        }
+
+        header {
+            background: #071a33;
+            color: white;
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        .logo span {
+            color: #2d6cff;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 25px;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: #4c82ff;
+        }
+
+        .hero {
+            min-height: 520px;
+            display: flex;
+            align-items: center;
+            padding: 70px 7%;
+            background: white;
+        }
+
+        .hero-content {
+            max-width: 700px;
+        }
+
+        .tag {
+            color: #1b5cff;
+            font-size: 13px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 {
+            font-size: 58px;
+            line-height: 1.05;
+            margin-bottom: 25px;
+        }
+
+        .hero h1 span {
+            color: #1b5cff;
+        }
+
+        .hero p {
+            color: #687588;
+            font-size: 18px;
+            line-height: 1.7;
+            margin-bottom: 30px;
+        }
+
+        .button {
+            display: inline-block;
+            background: #071a33;
+            color: white;
+            padding: 16px 25px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .button:hover {
+            background: #12345c;
+        }
+
+        .products {
+            padding: 80px 7%;
+        }
+
+        .products h2 {
+            font-size: 36px;
+            margin-bottom: 35px;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .product {
+            background: white;
+            border-radius: 14px;
+            overflow: hidden;
+            border: 1px solid #e5eaf0;
+            transition: 0.25s;
+        }
+
+        .product:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+        }
+
+        .product img {
+            width: 100%;
+            height: 230px;
+            object-fit: cover;
+        }
+
+        .product-info {
+            padding: 20px;
+        }
+
+        .category {
+            color: #718096;
+            font-size: 12px;
+            text-transform: uppercase;
+        }
+
+        .product-info h3 {
+            margin: 8px 0;
+            font-size: 18px;
+        }
+
+        .product-info p {
+            color: #687588;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .price {
+            font-size: 20px;
+            font-weight: bold;
+            margin: 18px 0;
+        }
+
+        .details {
+            color: #1b5cff;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 13px;
+        }
+
+        footer {
+            background: #071a33;
+            color: white;
+            padding: 45px 7%;
+            text-align: center;
+        }
+
+        footer p {
+            color: #aab7c7;
+            margin-top: 10px;
+            font-size: 13px;
+        }
+
+        @media (max-width: 900px) {
+
+            .product-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .hero h1 {
+                font-size: 45px;
+            }
+        }
+
+        @media (max-width: 600px) {
+
+            header {
+                padding: 18px 5%;
+            }
+
+            nav {
+                display: none;
+            }
+
+            .hero {
+                padding: 55px 6%;
+            }
+
+            .hero h1 {
+                font-size: 38px;
+            }
+
+            .product-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .products {
+                padding: 60px 6%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+
+    <div class="logo">
+        NOVA<span>TECH</span>
+    </div>
+
+    <nav>
+        <a href="/">Inicio</a>
+        <a href="/productos">Productos</a>
+    </nav>
+
+</header>
+
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <div class="tag">
+            TECNOLOGÍA · GAMING · ENTRETENIMIENTO
+        </div>
+
+        <h1>
+            La tecnología que buscas.
+            <span>En un solo lugar.</span>
+        </h1>
+
+        <p>
+            Descubre smartphones, productos gaming,
+            televisores, computadores y mucho más.
+            Todo en una experiencia moderna y sencilla.
+        </p>
+
+        <a href="/productos" class="button">
+            Explorar tienda →
+        </a>
+
+    </div>
+
+</section>
+
+
+<section class="products">
+
+    <h2>
+        Productos destacados
+    </h2>
+
+    <div class="product-grid">
+
+        {% for product in products %}
+
+        <article class="product">
+
+            <img
+                src="{{ product.image }}"
+                alt="{{ product.name }}"
+            >
+
+            <div class="product-info">
+
+                <div class="category">
+                    {{ product.category }}
+                </div>
+
+                <h3>
+                    {{ product.name }}
+                </h3>
+
+                <p>
+                    {{ product.short }}
+                </p>
+
+                <div class="price">
+                    ${{ "{:,.0f}".format(product.price).replace(",", ".") }}
+                </div>
+
+                <a
+                    class="details"
+                    href="/producto/{{ product.id }}"
+                >
+                    Ver detalles →
+                </a>
+
+            </div>
+
+        </article>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+
+<footer>
+
+    <h3>NOVA TECH</h3>
+
+    <p>
+        Proyecto de práctica · Productos y precios ficticios
+    </p>
+
+</footer>
+
+</body>
+
+</html>

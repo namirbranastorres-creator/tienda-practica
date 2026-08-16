@@ -1,0 +1,2003 @@
+{% extends "base.html" %}
+
+{% block title %}NOVA TECH · Tecnología que evoluciona contigo{% endblock %}
+
+{% block content %}
+
+<style>
+/* =========================================================
+   NOVA TECH — HOME PREMIUM
+   ========================================================= */
+
+.nt-home {
+    --nt-navy: #071a33;
+    --nt-navy-2: #0d2b50;
+    --nt-blue: #1769ff;
+    --nt-blue-2: #4d8cff;
+    --nt-white: #ffffff;
+    --nt-bg: #f5f7fa;
+    --nt-text: #0b1728;
+    --nt-muted: #68778b;
+    --nt-line: #e3e8ef;
+    --nt-green: #16a36a;
+    --nt-red: #e33b46;
+    background: #fff;
+    color: var(--nt-text);
+}
+
+/* ---------- GENERAL ---------- */
+
+.nt-home * {
+    box-sizing: border-box;
+}
+
+.nt-home a {
+    text-decoration: none;
+}
+
+.nt-container {
+    width: min(1240px, 92%);
+    margin: auto;
+}
+
+.nt-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--nt-blue);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+}
+
+.nt-eyebrow::before {
+    content: "";
+    width: 24px;
+    height: 2px;
+    background: var(--nt-blue);
+    display: inline-block;
+}
+
+/* ---------- HERO ---------- */
+
+.nt-hero {
+    min-height: 650px;
+    background:
+        radial-gradient(circle at 85% 20%, rgba(23,105,255,.12), transparent 28%),
+        linear-gradient(135deg, #f6f9fd 0%, #ffffff 55%, #eef4fc 100%);
+    overflow: hidden;
+    position: relative;
+}
+
+.nt-hero::after {
+    content: "";
+    position: absolute;
+    width: 500px;
+    height: 500px;
+    border-radius: 50%;
+    background: rgba(23,105,255,.04);
+    right: -180px;
+    bottom: -220px;
+}
+
+.nt-hero-grid {
+    min-height: 650px;
+    display: grid;
+    grid-template-columns: .95fr 1.05fr;
+    align-items: center;
+    gap: 50px;
+}
+
+.nt-hero-copy {
+    position: relative;
+    z-index: 2;
+}
+
+.nt-hero-title {
+    margin: 18px 0 22px;
+    color: var(--nt-navy);
+    font-size: clamp(43px, 5vw, 67px);
+    line-height: .99;
+    letter-spacing: -.065em;
+    font-weight: 800;
+}
+
+.nt-hero-title span {
+    color: var(--nt-blue);
+}
+
+.nt-hero-text {
+    max-width: 560px;
+    color: var(--nt-muted);
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+.nt-hero-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 30px;
+    flex-wrap: wrap;
+}
+
+.nt-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    min-height: 50px;
+    padding: 0 22px;
+    border-radius: 11px;
+    font-size: 13px;
+    font-weight: 800;
+    transition: .25s ease;
+}
+
+.nt-btn-primary {
+    background: var(--nt-navy);
+    color: white;
+    box-shadow: 0 14px 30px rgba(7,26,51,.17);
+}
+
+.nt-btn-primary:hover {
+    transform: translateY(-3px);
+    background: #0c294c;
+}
+
+.nt-btn-outline {
+    background: white;
+    color: var(--nt-navy);
+    border: 1px solid var(--nt-line);
+}
+
+.nt-btn-outline:hover {
+    transform: translateY(-3px);
+    border-color: #cbd5e2;
+}
+
+.nt-hero-trust {
+    display: flex;
+    gap: 0;
+    margin-top: 40px;
+}
+
+.nt-trust-item {
+    padding: 0 25px;
+    border-right: 1px solid var(--nt-line);
+}
+
+.nt-trust-item:first-child {
+    padding-left: 0;
+}
+
+.nt-trust-item:last-child {
+    border-right: 0;
+}
+
+.nt-trust-item strong {
+    display: block;
+    color: var(--nt-navy);
+    font-size: 18px;
+}
+
+.nt-trust-item small {
+    display: block;
+    margin-top: 5px;
+    color: var(--nt-muted);
+    font-size: 10px;
+}
+
+/* ---------- HERO VISUAL ---------- */
+
+.nt-hero-visual {
+    min-height: 570px;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.nt-main-device {
+    width: min(430px, 80%);
+    height: 500px;
+    border-radius: 30px;
+    overflow: hidden;
+    box-shadow: 0 35px 80px rgba(7,26,51,.18);
+    transform: rotate(2deg);
+    background: #e9eef5;
+    position: relative;
+    z-index: 1;
+}
+
+.nt-main-device img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.nt-device-overlay {
+    position: absolute;
+    inset: auto 0 0 0;
+    padding: 35px 25px 25px;
+    background: linear-gradient(transparent, rgba(0,0,0,.7));
+    color: white;
+}
+
+.nt-device-overlay small {
+    opacity: .8;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: .12em;
+}
+
+.nt-device-overlay h3 {
+    margin: 7px 0 0;
+    font-size: 23px;
+}
+
+.nt-floating {
+    position: absolute;
+    z-index: 4;
+    background: white;
+    border: 1px solid rgba(227,232,239,.9);
+    box-shadow: 0 20px 50px rgba(7,26,51,.13);
+    border-radius: 15px;
+    padding: 14px 17px;
+}
+
+.nt-floating small {
+    display: block;
+    color: var(--nt-muted);
+    font-size: 9px;
+    margin-top: 4px;
+}
+
+.nt-floating strong {
+    color: var(--nt-navy);
+    font-size: 15px;
+}
+
+.nt-floating-rating {
+    top: 85px;
+    left: 15px;
+}
+
+.nt-floating-rating b {
+    color: #f1a800;
+    letter-spacing: 2px;
+}
+
+.nt-floating-offer {
+    bottom: 75px;
+    right: 0;
+}
+
+.nt-floating-offer strong {
+    font-size: 25px;
+    color: var(--nt-blue);
+}
+
+/* ---------- CATEGORY BAR ---------- */
+
+.nt-categories-section {
+    padding: 25px 0;
+    border-bottom: 1px solid var(--nt-line);
+    background: white;
+}
+
+.nt-category-scroll {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 10px;
+}
+
+.nt-category {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px;
+    border-radius: 12px;
+    color: var(--nt-navy);
+    transition: .2s ease;
+}
+
+.nt-category:hover {
+    background: #f4f7fb;
+    transform: translateY(-2px);
+}
+
+.nt-category-icon {
+    width: 43px;
+    height: 43px;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    background: #eef4ff;
+    font-size: 20px;
+}
+
+.nt-category strong {
+    display: block;
+    font-size: 12px;
+}
+
+.nt-category small {
+    display: block;
+    color: var(--nt-muted);
+    font-size: 9px;
+    margin-top: 3px;
+}
+
+/* ---------- SECTION HEAD ---------- */
+
+.nt-section {
+    padding: 90px 0;
+}
+
+.nt-section-soft {
+    background: var(--nt-bg);
+}
+
+.nt-section-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    margin-bottom: 32px;
+}
+
+.nt-section-head h2 {
+    margin: 9px 0 0;
+    color: var(--nt-navy);
+    font-size: 35px;
+    letter-spacing: -.045em;
+}
+
+.nt-section-head p {
+    max-width: 450px;
+    margin: 8px 0 0;
+    color: var(--nt-muted);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.nt-see-all {
+    color: var(--nt-blue);
+    font-size: 12px;
+    font-weight: 800;
+}
+
+/* ---------- PRODUCT CARDS ---------- */
+
+.nt-products {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+}
+
+.nt-product {
+    overflow: hidden;
+    background: white;
+    border: 1px solid var(--nt-line);
+    border-radius: 16px;
+    transition: .25s ease;
+}
+
+.nt-product:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 55px rgba(7,26,51,.11);
+}
+
+.nt-product-image {
+    display: block;
+    height: 265px;
+    background: #eef1f5;
+    position: relative;
+    overflow: hidden;
+}
+
+.nt-product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: .45s ease;
+}
+
+.nt-product:hover .nt-product-image img {
+    transform: scale(1.05);
+}
+
+.nt-product-badge {
+    position: absolute;
+    z-index: 2;
+    top: 13px;
+    left: 13px;
+    padding: 6px 9px;
+    border-radius: 30px;
+    background: var(--nt-navy);
+    color: white;
+    font-size: 8px;
+    font-weight: 800;
+    letter-spacing: .08em;
+}
+
+.nt-product-heart {
+    position: absolute;
+    z-index: 3;
+    top: 11px;
+    right: 11px;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: rgba(255,255,255,.94);
+    color: #6d7b8e;
+    font-size: 15px;
+}
+
+.nt-product-info {
+    padding: 17px;
+}
+
+.nt-product-brand {
+    color: #8995a5;
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: .07em;
+}
+
+.nt-product-info h3 {
+    margin: 8px 0;
+    color: var(--nt-navy);
+    font-size: 15px;
+}
+
+.nt-product-rating {
+    color: #efa900;
+    font-size: 10px;
+    font-weight: 800;
+}
+
+.nt-product-rating span {
+    color: #98a3b1;
+    font-weight: 500;
+}
+
+.nt-product-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 15px;
+}
+
+.nt-product-price {
+    color: var(--nt-navy);
+    font-size: 17px;
+    font-weight: 800;
+}
+
+.nt-product-link {
+    color: var(--nt-blue);
+    font-size: 10px;
+    font-weight: 800;
+}
+
+/* ---------- PROMO ---------- */
+
+.nt-promo {
+    padding: 0 0 90px;
+}
+
+.nt-promo-grid {
+    display: grid;
+    grid-template-columns: 1.35fr .65fr;
+    gap: 18px;
+}
+
+.nt-promo-card {
+    min-height: 310px;
+    border-radius: 21px;
+    overflow: hidden;
+    position: relative;
+    color: white;
+}
+
+.nt-promo-main {
+    background:
+        linear-gradient(90deg, rgba(3,15,30,.9), rgba(3,15,30,.25)),
+        url("https://images.unsplash.com/photo-1593642532744-d377ab507dc8?auto=format&fit=crop&w=1500&q=90")
+        center/cover;
+}
+
+.nt-promo-small {
+    background:
+        linear-gradient(90deg, rgba(5,22,43,.9), rgba(5,22,43,.3)),
+        url("https://images.unsplash.com/photo-1593305841991-05c297ba4575?auto=format&fit=crop&w=1000&q=90")
+        center/cover;
+}
+
+.nt-promo-content {
+    position: absolute;
+    left: 35px;
+    bottom: 32px;
+    max-width: 520px;
+}
+
+.nt-promo-content .nt-eyebrow {
+    color: #8bb4ff;
+}
+
+.nt-promo-content h2 {
+    margin: 9px 0;
+    font-size: 33px;
+    letter-spacing: -.045em;
+}
+
+.nt-promo-content p {
+    margin: 0 0 20px;
+    color: #d5dfec;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.nt-promo-small .nt-promo-content h2 {
+    font-size: 25px;
+}
+
+/* ---------- TRUST ---------- */
+
+.nt-trust-section {
+    padding: 0 0 90px;
+}
+
+.nt-trust-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border: 1px solid var(--nt-line);
+    border-radius: 17px;
+    overflow: hidden;
+}
+
+.nt-trust-box {
+    padding: 28px 23px;
+    border-right: 1px solid var(--nt-line);
+}
+
+.nt-trust-box:last-child {
+    border-right: 0;
+}
+
+.nt-trust-icon {
+    width: 43px;
+    height: 43px;
+    border-radius: 11px;
+    background: #edf3ff;
+    display: grid;
+    place-items: center;
+    color: var(--nt-blue);
+    font-size: 19px;
+}
+
+.nt-trust-box h3 {
+    color: var(--nt-navy);
+    margin: 15px 0 6px;
+    font-size: 13px;
+}
+
+.nt-trust-box p {
+    margin: 0;
+    color: var(--nt-muted);
+    font-size: 10px;
+    line-height: 1.6;
+}
+
+/* ---------- GAMING ---------- */
+
+.nt-gaming {
+    background: var(--nt-navy);
+    color: white;
+    overflow: hidden;
+}
+
+.nt-gaming-grid {
+    display: grid;
+    grid-template-columns: .85fr 1.15fr;
+    align-items: center;
+    gap: 60px;
+}
+
+.nt-gaming-copy .nt-eyebrow {
+    color: #7facff;
+}
+
+.nt-gaming-copy h2 {
+    margin: 14px 0;
+    font-size: 45px;
+    letter-spacing: -.055em;
+    line-height: 1.03;
+}
+
+.nt-gaming-copy p {
+    color: #aebdd0;
+    font-size: 13px;
+    line-height: 1.8;
+    max-width: 500px;
+}
+
+.nt-gaming-visual {
+    min-height: 450px;
+    border-radius: 22px;
+    overflow: hidden;
+    position: relative;
+    background:
+        linear-gradient(90deg, rgba(7,26,51,.25), rgba(7,26,51,.05)),
+        url("https://images.unsplash.com/photo-1593305841991-05c297ba4575?auto=format&fit=crop&w=1400&q=90")
+        center/cover;
+}
+
+.nt-gaming-tag {
+    position: absolute;
+    left: 20px;
+    bottom: 20px;
+    background: rgba(7,26,51,.85);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,.13);
+    border-radius: 12px;
+    padding: 15px 18px;
+}
+
+.nt-gaming-tag strong {
+    display: block;
+    font-size: 15px;
+}
+
+.nt-gaming-tag small {
+    display: block;
+    color: #b7c7da;
+    margin-top: 4px;
+    font-size: 9px;
+}
+
+/* ---------- NEW PRODUCTS ---------- */
+
+.nt-new-label {
+    display: inline-block;
+    color: var(--nt-green);
+    background: #e9f8f1;
+    border-radius: 5px;
+    padding: 5px 7px;
+    font-size: 8px;
+    font-weight: 800;
+}
+
+/* ---------- INSTAGRAM ---------- */
+
+.nt-instagram {
+    padding: 90px 0;
+    background: #fff;
+}
+
+.nt-instagram-grid {
+    display: grid;
+    grid-template-columns: .7fr 1.3fr;
+    gap: 70px;
+    align-items: center;
+}
+
+.nt-instagram-copy h2 {
+    margin: 12px 0;
+    color: var(--nt-navy);
+    font-size: 39px;
+    letter-spacing: -.05em;
+}
+
+.nt-instagram-copy p {
+    color: var(--nt-muted);
+    line-height: 1.8;
+    font-size: 13px;
+}
+
+.nt-instagram-handle {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 20px;
+    color: var(--nt-navy);
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.nt-insta-gallery {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+}
+
+.nt-insta-photo {
+    aspect-ratio: 1;
+    border-radius: 13px;
+    overflow: hidden;
+}
+
+.nt-insta-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: .3s;
+}
+
+.nt-insta-photo:hover img {
+    transform: scale(1.06);
+}
+
+/* ---------- FAQ ---------- */
+
+.nt-faq {
+    background: var(--nt-bg);
+}
+
+.nt-faq-grid {
+    max-width: 850px;
+    margin: auto;
+}
+
+.nt-faq details {
+    background: white;
+    border: 1px solid var(--nt-line);
+    border-radius: 12px;
+    margin-bottom: 10px;
+    padding: 18px 20px;
+}
+
+.nt-faq summary {
+    cursor: pointer;
+    color: var(--nt-navy);
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.nt-faq details p {
+    color: var(--nt-muted);
+    font-size: 12px;
+    line-height: 1.7;
+    margin: 15px 0 0;
+}
+
+/* ---------- FINAL CTA ---------- */
+
+.nt-final {
+    padding: 0 0 90px;
+    background: var(--nt-bg);
+}
+
+.nt-final-box {
+    border-radius: 23px;
+    padding: 55px;
+    color: white;
+    background:
+        radial-gradient(circle at 90% 20%, rgba(70,130,255,.3), transparent 30%),
+        linear-gradient(135deg, #06162b, #0c2b50);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 30px;
+}
+
+.nt-final-box h2 {
+    margin: 10px 0;
+    font-size: 33px;
+    letter-spacing: -.045em;
+}
+
+.nt-final-box p {
+    color: #aebdd0;
+    font-size: 12px;
+}
+
+/* ---------- MOBILE ---------- */
+
+@media(max-width:1000px) {
+
+    .nt-hero-grid,
+    .nt-gaming-grid,
+    .nt-instagram-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .nt-hero-grid {
+        padding: 65px 0;
+    }
+
+    .nt-hero-visual {
+        min-height: 500px;
+    }
+
+    .nt-category-scroll {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .nt-products {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .nt-promo-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .nt-trust-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .nt-trust-box:nth-child(2) {
+        border-right: 0;
+    }
+
+    .nt-trust-box:nth-child(1),
+    .nt-trust-box:nth-child(2) {
+        border-bottom: 1px solid var(--nt-line);
+    }
+
+    .nt-gaming-visual {
+        min-height: 390px;
+    }
+
+    .nt-instagram-grid {
+        gap: 40px;
+    }
+}
+
+@media(max-width:650px) {
+
+    .nt-hero-title {
+        font-size: 43px;
+    }
+
+    .nt-hero {
+        min-height: auto;
+    }
+
+    .nt-hero-grid {
+        min-height: auto;
+        padding: 50px 0;
+    }
+
+    .nt-hero-visual {
+        min-height: 390px;
+    }
+
+    .nt-main-device {
+        height: 350px;
+        width: 290px;
+    }
+
+    .nt-floating-rating {
+        left: 0;
+        top: 35px;
+    }
+
+    .nt-floating-offer {
+        right: 0;
+        bottom: 30px;
+    }
+
+    .nt-hero-trust {
+        flex-wrap: wrap;
+    }
+
+    .nt-trust-item {
+        margin-bottom: 12px;
+    }
+
+    .nt-category-scroll {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .nt-section {
+        padding: 65px 0;
+    }
+
+    .nt-section-head {
+        display: block;
+    }
+
+    .nt-section-head h2 {
+        font-size: 28px;
+    }
+
+    .nt-see-all {
+        display: inline-block;
+        margin-top: 12px;
+    }
+
+    .nt-products {
+        grid-template-columns: 1fr;
+    }
+
+    .nt-product-image {
+        height: 300px;
+    }
+
+    .nt-trust-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .nt-trust-box {
+        border-right: 0;
+        border-bottom: 1px solid var(--nt-line);
+    }
+
+    .nt-trust-box:last-child {
+        border-bottom: 0;
+    }
+
+    .nt-gaming-copy h2 {
+        font-size: 37px;
+    }
+
+    .nt-gaming-visual {
+        min-height: 300px;
+    }
+
+    .nt-insta-gallery {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .nt-final-box {
+        padding: 35px 25px;
+        display: block;
+    }
+
+    .nt-final-box .nt-btn {
+        margin-top: 15px;
+    }
+}
+</style>
+
+
+<div class="nt-home">
+
+    <!-- =====================================================
+         HERO
+         ===================================================== -->
+
+    <section class="nt-hero">
+
+        <div class="nt-container nt-hero-grid">
+
+            <div class="nt-hero-copy">
+
+                <div class="nt-eyebrow">
+                    Tecnología · innovación · confianza
+                </div>
+
+                <h1 class="nt-hero-title">
+                    Tecnología que
+                    <span>evoluciona</span>
+                    contigo.
+                </h1>
+
+                <p class="nt-hero-text">
+                    Descubre smartphones, computadores, gaming, televisores,
+                    audio y accesorios seleccionados para quienes buscan
+                    tecnología, diseño y rendimiento en un solo lugar.
+                </p>
+
+                <div class="nt-hero-actions">
+
+                    <a
+                        href="{{ url_for('products') }}"
+                        class="nt-btn nt-btn-primary"
+                    >
+                        Explorar tienda →
+                    </a>
+
+                    <a
+                        href="#destacados"
+                        class="nt-btn nt-btn-outline"
+                    >
+                        Ver destacados
+                    </a>
+
+                </div>
+
+                <div class="nt-hero-trust">
+
+                    <div class="nt-trust-item">
+                        <strong>+100</strong>
+                        <small>productos de catálogo</small>
+                    </div>
+
+                    <div class="nt-trust-item">
+                        <strong>6+</strong>
+                        <small>categorías</small>
+                    </div>
+
+                    <div class="nt-trust-item">
+                        <strong>24/7</strong>
+                        <small>catálogo online</small>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="nt-hero-visual">
+
+                <div class="nt-floating nt-floating-rating">
+
+                    <b>★★★★★</b>
+
+                    <small>
+                        Selección destacada
+                    </small>
+
+                </div>
+
+
+                <div class="nt-main-device">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=1400&q=90"
+                        alt="Smartphone premium"
+                    >
+
+                    <div class="nt-device-overlay">
+
+                        <small>
+                            NOVA SELECTION
+                        </small>
+
+                        <h3>
+                            Tecnología premium
+                        </h3>
+
+                    </div>
+
+                </div>
+
+
+                <div class="nt-floating nt-floating-offer">
+
+                    <strong>
+                        OFERTAS
+                    </strong>
+
+                    <small>
+                        Productos seleccionados
+                    </small>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         CATEGORÍAS
+         ===================================================== -->
+
+    <section class="nt-categories-section">
+
+        <div class="nt-container">
+
+            <div class="nt-category-scroll">
+
+                <a class="nt-category" href="{{ url_for('products') }}">
+                    <div class="nt-category-icon">📱</div>
+                    <div>
+                        <strong>Smartphones</strong>
+                        <small>Explorar</small>
+                    </div>
+                </a>
+
+                <a class="nt-category" href="{{ url_for('products') }}">
+                    <div class="nt-category-icon">🎮</div>
+                    <div>
+                        <strong>Gaming</strong>
+                        <small>Explorar</small>
+                    </div>
+                </a>
+
+                <a class="nt-category" href="{{ url_for('products') }}">
+                    <div class="nt-category-icon">💻</div>
+                    <div>
+                        <strong>Computadores</strong>
+                        <small>Explorar</small>
+                    </div>
+                </a>
+
+                <a class="nt-category" href="{{ url_for('products') }}">
+                    <div class="nt-category-icon">📺</div>
+                    <div>
+                        <strong>Televisores</strong>
+                        <small>Explorar</small>
+                    </div>
+                </a>
+
+                <a class="nt-category" href="{{ url_for('products') }}">
+                    <div class="nt-category-icon">🎧</div>
+                    <div>
+                        <strong>Audio</strong>
+                        <small>Explorar</small>
+                    </div>
+                </a>
+
+                <a class="nt-category" href="{{ url_for('products') }}">
+                    <div class="nt-category-icon">⌚</div>
+                    <div>
+                        <strong>Accesorios</strong>
+                        <small>Explorar</small>
+                    </div>
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         DESTACADOS
+         ===================================================== -->
+
+    <section
+        class="nt-section"
+        id="destacados"
+    >
+
+        <div class="nt-container">
+
+            <div class="nt-section-head">
+
+                <div>
+
+                    <span class="nt-eyebrow">
+                        NOVA SELECTION
+                    </span>
+
+                    <h2>
+                        Productos destacados
+                    </h2>
+
+                    <p>
+                        Una selección de productos que representan
+                        lo mejor de nuestro catálogo.
+                    </p>
+
+                </div>
+
+                <a
+                    href="{{ url_for('products') }}"
+                    class="nt-see-all"
+                >
+                    Ver catálogo completo →
+                </a>
+
+            </div>
+
+
+            <div class="nt-products">
+
+                {% for product in products %}
+
+                <article class="nt-product">
+
+                    <a
+                        class="nt-product-image"
+                        href="{{ url_for('product_detail', product_id=product.id) }}"
+                    >
+
+                        <span class="nt-product-badge">
+                            DESTACADO
+                        </span>
+
+                        <span class="nt-product-heart">
+                            ♡
+                        </span>
+
+                        <img
+                            src="{{ product.image }}"
+                            alt="{{ product.name }}"
+                            loading="lazy"
+                        >
+
+                    </a>
+
+
+                    <div class="nt-product-info">
+
+                        <div class="nt-product-brand">
+                            {{ product.brand }} · {{ product.category }}
+                        </div>
+
+                        <h3>
+                            {{ product.name }}
+                        </h3>
+
+                        <div class="nt-product-rating">
+                            ★ {{ product.rating }}
+                            <span>
+                                ({{ product.reviews }} reseñas)
+                            </span>
+                        </div>
+
+
+                        <div class="nt-product-bottom">
+
+                            <strong class="nt-product-price">
+                                ${{ "{:,.0f}".format(product.price).replace(",", ".") }}
+                            </strong>
+
+                            <a
+                                href="{{ url_for('product_detail', product_id=product.id) }}"
+                                class="nt-product-link"
+                            >
+                                Ver detalles →
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         PROMOCIONES
+         ===================================================== -->
+
+    <section class="nt-promo">
+
+        <div class="nt-container">
+
+            <div class="nt-promo-grid">
+
+                <div class="nt-promo-card nt-promo-main">
+
+                    <div class="nt-promo-content">
+
+                        <span class="nt-eyebrow">
+                            PRODUCTIVIDAD
+                        </span>
+
+                        <h2>
+                            Potencia tus ideas.
+                        </h2>
+
+                        <p>
+                            Descubre computadores, laptops y accesorios
+                            pensados para estudio, trabajo y creatividad.
+                        </p>
+
+                        <a
+                            href="{{ url_for('products') }}"
+                            class="nt-btn nt-btn-primary"
+                        >
+                            Ver computadores →
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+                <div class="nt-promo-card nt-promo-small">
+
+                    <div class="nt-promo-content">
+
+                        <span class="nt-eyebrow">
+                            ENTERTAINMENT
+                        </span>
+
+                        <h2>
+                            Tu entretenimiento,
+                            a otro nivel.
+                        </h2>
+
+                        <a
+                            href="{{ url_for('products') }}"
+                            class="nt-btn nt-btn-outline"
+                        >
+                            Explorar →
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         CONFIANZA
+         ===================================================== -->
+
+    <section class="nt-trust-section">
+
+        <div class="nt-container">
+
+            <div class="nt-trust-grid">
+
+                <div class="nt-trust-box">
+
+                    <div class="nt-trust-icon">
+                        ✓
+                    </div>
+
+                    <h3>
+                        Catálogo organizado
+                    </h3>
+
+                    <p>
+                        Productos clasificados para que encuentres
+                        lo que buscas rápidamente.
+                    </p>
+
+                </div>
+
+
+                <div class="nt-trust-box">
+
+                    <div class="nt-trust-icon">
+                        ★
+                    </div>
+
+                    <h3>
+                        Información clara
+                    </h3>
+
+                    <p>
+                        Cada producto cuenta con características,
+                        precio y productos relacionados.
+                    </p>
+
+                </div>
+
+
+                <div class="nt-trust-box">
+
+                    <div class="nt-trust-icon">
+                        ♡
+                    </div>
+
+                    <h3>
+                        Atención personalizada
+                    </h3>
+
+                    <p>
+                        Consulta por tus productos favoritos
+                        directamente desde Instagram.
+                    </p>
+
+                </div>
+
+
+                <div class="nt-trust-box">
+
+                    <div class="nt-trust-icon">
+                        ⚡
+                    </div>
+
+                    <h3>
+                        Experiencia rápida
+                    </h3>
+
+                    <p>
+                        Navegación simple y adaptada para
+                        computadores y celulares.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         GAMING
+         ===================================================== -->
+
+    <section class="nt-section nt-gaming">
+
+        <div class="nt-container nt-gaming-grid">
+
+            <div class="nt-gaming-copy">
+
+                <span class="nt-eyebrow">
+                    NOVA GAMING
+                </span>
+
+                <h2>
+                    Diseñado para jugar.
+                    Construido para ganar.
+                </h2>
+
+                <p>
+                    Explora nuestra selección de tecnología gaming:
+                    computadores, periféricos, pantallas y accesorios
+                    pensados para llevar tu experiencia al siguiente nivel.
+                </p>
+
+                <a
+                    href="{{ url_for('products') }}"
+                    class="nt-btn nt-btn-primary"
+                    style="background:#1769ff;margin-top:15px;"
+                >
+                    Explorar gaming →
+                </a>
+
+            </div>
+
+
+            <div class="nt-gaming-visual">
+
+                <div class="nt-gaming-tag">
+
+                    <strong>
+                        Gaming Collection
+                    </strong>
+
+                    <small>
+                        Rendimiento · diseño · inmersión
+                    </small>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         NUEVOS PRODUCTOS
+         ===================================================== -->
+
+    <section class="nt-section nt-section-soft">
+
+        <div class="nt-container">
+
+            <div class="nt-section-head">
+
+                <div>
+
+                    <span class="nt-eyebrow">
+                        RECIÉN LLEGADOS
+                    </span>
+
+                    <h2>
+                        Lo nuevo en tecnología
+                    </h2>
+
+                </div>
+
+                <a
+                    href="{{ url_for('products') }}"
+                    class="nt-see-all"
+                >
+                    Ver todos →
+                </a>
+
+            </div>
+
+
+            <div class="nt-products">
+
+                <!-- PRODUCTO 1 -->
+
+                <article class="nt-product">
+
+                    <a
+                        href="{{ url_for('products') }}"
+                        class="nt-product-image"
+                    >
+
+                        <span
+                            class="nt-product-badge"
+                            style="background:#16a36a;"
+                        >
+                            NUEVO
+                        </span>
+
+                        <span class="nt-product-heart">
+                            ♡
+                        </span>
+
+                        <img
+                            src="https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?auto=format&fit=crop&w=1000&q=90"
+                            alt="Smartphone moderno"
+                            loading="lazy"
+                        >
+
+                    </a>
+
+                    <div class="nt-product-info">
+
+                        <div class="nt-product-brand">
+                            NOVA · Smartphones
+                        </div>
+
+                        <h3>
+                            Smartphone Nova X
+                        </h3>
+
+                        <div class="nt-product-rating">
+                            ★ 4.9
+                            <span>
+                                (94 reseñas)
+                            </span>
+                        </div>
+
+                        <div class="nt-product-bottom">
+
+                            <strong class="nt-product-price">
+                                $699.990
+                            </strong>
+
+                            <a
+                                href="{{ url_for('products') }}"
+                                class="nt-product-link"
+                            >
+                                Ver →
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+
+                <!-- PRODUCTO 2 -->
+
+                <article class="nt-product">
+
+                    <a
+                        href="{{ url_for('products') }}"
+                        class="nt-product-image"
+                    >
+
+                        <span
+                            class="nt-product-badge"
+                            style="background:#16a36a;"
+                        >
+                            NUEVO
+                        </span>
+
+                        <span class="nt-product-heart">
+                            ♡
+                        </span>
+
+                        <img
+                            src="https://images.unsplash.com/photo-1546435770-a3e426bf472b?auto=format&fit=crop&w=1000&q=90"
+                            alt="Auriculares premium"
+                            loading="lazy"
+                        >
+
+                    </a>
+
+                    <div class="nt-product-info">
+
+                        <div class="nt-product-brand">
+                            AURAL · Audio
+                        </div>
+
+                        <h3>
+                            Studio Wireless Pro
+                        </h3>
+
+                        <div class="nt-product-rating">
+                            ★ 4.8
+                            <span>
+                                (157 reseñas)
+                            </span>
+                        </div>
+
+                        <div class="nt-product-bottom">
+
+                            <strong class="nt-product-price">
+                                $179.990
+                            </strong>
+
+                            <a
+                                href="{{ url_for('products') }}"
+                                class="nt-product-link"
+                            >
+                                Ver →
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+
+                <!-- PRODUCTO 3 -->
+
+                <article class="nt-product">
+
+                    <a
+                        href="{{ url_for('products') }}"
+                        class="nt-product-image"
+                    >
+
+                        <span
+                            class="nt-product-badge"
+                            style="background:#16a36a;"
+                        >
+                            NUEVO
+                        </span>
+
+                        <span class="nt-product-heart">
+                            ♡
+                        </span>
+
+                        <img
+                            src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=1000&q=90"
+                            alt="Smartwatch"
+                            loading="lazy"
+                        >
+
+                    </a>
+
+                    <div class="nt-product-info">
+
+                        <div class="nt-product-brand">
+                            PULSE · Wearables
+                        </div>
+
+                        <h3>
+                            Pulse Watch Ultra
+                        </h3>
+
+                        <div class="nt-product-rating">
+                            ★ 4.7
+                            <span>
+                                (118 reseñas)
+                            </span>
+                        </div>
+
+                        <div class="nt-product-bottom">
+
+                            <strong class="nt-product-price">
+                                $129.990
+                            </strong>
+
+                            <a
+                                href="{{ url_for('products') }}"
+                                class="nt-product-link"
+                            >
+                                Ver →
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+
+                <!-- PRODUCTO 4 -->
+
+                <article class="nt-product">
+
+                    <a
+                        href="{{ url_for('products') }}"
+                        class="nt-product-image"
+                    >
+
+                        <span
+                            class="nt-product-badge"
+                            style="background:#16a36a;"
+                        >
+                            NUEVO
+                        </span>
+
+                        <span class="nt-product-heart">
+                            ♡
+                        </span>
+
+                        <img
+                            src="https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?auto=format&fit=crop&w=1000&q=90"
+                            alt="Televisor moderno"
+                            loading="lazy"
+                        >
+
+                    </a>
+
+                    <div class="nt-product-info">
+
+                        <div class="nt-product-brand">
+                            VISIONX · TV
+                        </div>
+
+                        <h3>
+                            VisionX OLED 65"
+                        </h3>
+
+                        <div class="nt-product-rating">
+                            ★ 4.8
+                            <span>
+                                (73 reseñas)
+                            </span>
+                        </div>
+
+                        <div class="nt-product-bottom">
+
+                            <strong class="nt-product-price">
+                                $899.990
+                            </strong>
+
+                            <a
+                                href="{{ url_for('products') }}"
+                                class="nt-product-link"
+                            >
+                                Ver →
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         INSTAGRAM
+         ===================================================== -->
+
+    <section class="nt-instagram">
+
+        <div class="nt-container nt-instagram-grid">
+
+            <div class="nt-instagram-copy">
+
+                <span class="nt-eyebrow">
+                    NOVA TECH · INSTAGRAM
+                </span>
+
+                <h2>
+                    ¿Viste algo que te interesa?
+                </h2>
+
+                <p>
+                    Encuentra un producto que te guste, revisa sus
+                    características y contáctanos directamente por
+                    Instagram para solicitar más información.
+                </p>
+
+                <a
+                    href="https://instagram.com/"
+                    target="_blank"
+                    rel="noopener"
+                    class="nt-instagram-handle"
+                >
+                    Instagram de NOVA TECH →
+                </a>
+
+            </div>
+
+
+            <div class="nt-insta-gallery">
+
+                <a
+                    href="https://instagram.com/"
+                    target="_blank"
+                    class="nt-insta-photo"
+                >
+                    <img
+                        src="https://images.unsplash.com/photo-1593642632823-8f785ba67e45?auto=format&fit=crop&w=700&q=90"
+                        alt="Computador"
+                        loading="lazy"
+                    >
+                </a>
+
+                <a
+                    href="https://instagram.com/"
+                    target="_blank"
+                    class="nt-insta-photo"
+                >
+                    <img
+                        src="https://images.unsplash.com/photo-1603302576837-37561b2e2302?auto=format&fit=crop&w=700&q=90"
+                        alt="Laptop"
+                        loading="lazy"
+                    >
+                </a>
+
+                <a
+                    href="https://instagram.com/"
+                    target="_blank"
+                    class="nt-insta-photo"
+                >
+                    <img
+                        src="https://images.unsplash.com/photo-1541807084-5c52b6b3adef?auto=format&fit=crop&w=700&q=90"
+                        alt="Laptop premium"
+                        loading="lazy"
+                    >
+                </a>
+
+                <a
+                    href="https://instagram.com/"
+                    target="_blank"
+                    class="nt-insta-photo"
+                >
+                    <img
+                        src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=700&q=90"
+                        alt="Gaming"
+                        loading="lazy"
+                    >
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         FAQ
+         ===================================================== -->
+
+    <section class="nt-section nt-faq">
+
+        <div class="nt-container">
+
+            <div
+                class="nt-section-head"
+                style="display:block;text-align:center;"
+            >
+
+                <span class="nt-eyebrow">
+                    PREGUNTAS FRECUENTES
+                </span>
+
+                <h2>
+                    Antes de explorar
+                </h2>
+
+            </div>
+
+
+            <div class="nt-faq-grid">
+
+                <details>
+
+                    <summary>
+                        ¿Los productos son reales?
+                    </summary>
+
+                    <p>
+                        NOVA TECH es un proyecto de práctica. Los productos,
+                        precios, valoraciones y disponibilidad mostrados
+                        son ficticios y forman parte de la demostración.
+                    </p>
+
+                </details>
+
+
+                <details>
+
+                    <summary>
+                        ¿Puedo comprar desde esta página?
+                    </summary>
+
+                    <p>
+                        No. Esta versión es una tienda de práctica y
+                        no procesa pagos ni compras reales.
+                    </p>
+
+                </details>
+
+
+                <details>
+
+                    <summary>
+                        ¿Cómo puedo pedir información sobre un producto?
+                    </summary>
+
+                    <p>
+                        Puedes entrar en la ficha del producto y utilizar
+                        el botón de contacto para continuar la conversación
+                        por Instagram.
+                    </p>
+
+                </details>
+
+
+                <details>
+
+                    <summary>
+                        ¿La página funciona desde celular?
+                    </summary>
+
+                    <p>
+                        Sí. El diseño está preparado para adaptarse a
+                        teléfonos, tablets y computadores.
+                    </p>
+
+                </details>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         CTA FINAL
+         ===================================================== -->
+
+    <section class="nt-final">
+
+        <div class="nt-container">
+
+            <div class="nt-final-box">
+
+                <div>
+
+                    <span
+                        class="nt-eyebrow"
+                        style="color:#8bb4ff;"
+                    >
+                        NOVA TECH
+                    </span>
+
+                    <h2>
+                        Encuentra tu próxima tecnología.
+                    </h2>
+
+                    <p>
+                        Explora el catálogo completo y descubre
+                        productos para cada necesidad.
+                    </p>
+
+                </div>
+
+                <a
+                    href="{{ url_for('products') }}"
+                    class="nt-btn nt-btn-outline"
+                >
+                    Explorar tienda →
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</div>
+
+{% endblock %}
