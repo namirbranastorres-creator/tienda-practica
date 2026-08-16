@@ -8,7 +8,6 @@
 
     <div class="container">
 
-        <!-- MIGAS DE PAN -->
         <div class="breadcrumbs">
             <a href="{{ url_for('home') }}">Inicio</a>
             <span>›</span>
@@ -17,11 +16,8 @@
             <strong>{{ product.name }}</strong>
         </div>
 
-
-        <!-- PRODUCTO PRINCIPAL -->
         <div class="product-detail-layout">
 
-            <!-- IMAGEN -->
             <div class="product-detail-image">
 
                 <div class="detail-badge">
@@ -35,8 +31,6 @@
 
             </div>
 
-
-            <!-- INFORMACIÓN -->
             <div class="product-detail-info">
 
                 <div class="detail-category">
@@ -57,11 +51,9 @@
 
                 </div>
 
-
                 <p class="detail-short">
                     {{ product.short }}
                 </p>
-
 
                 <div class="detail-price">
 
@@ -79,8 +71,6 @@
 
                 </div>
 
-
-                <!-- INFORMACIÓN DE DEMOSTRACIÓN -->
                 <div class="demo-information">
 
                     <div class="demo-icon">
@@ -98,11 +88,10 @@
 
                 </div>
 
-
-                <!-- BOTÓN -->
+                <!-- BOTÓN QUE ABRE EL CHAT DE INSTAGRAM -->
                 <a
                     class="detail-main-button"
-                    href="https://instagram.com/"
+                    href="https://ig.me/m/Minkahh_"
                     target="_blank"
                     rel="noopener"
                 >
@@ -110,8 +99,6 @@
                     <span>↗</span>
                 </a>
 
-
-                <!-- BENEFICIOS -->
                 <div class="detail-benefits">
 
                     <div>
@@ -141,8 +128,6 @@
 
         </div>
 
-
-        <!-- DESCRIPCIÓN -->
         <div class="product-description-section">
 
             <div class="description-main">
@@ -161,8 +146,6 @@
 
             </div>
 
-
-            <!-- CARACTERÍSTICAS -->
             <div class="features-box">
 
                 <div class="detail-label">
@@ -195,8 +178,6 @@
 
         </div>
 
-
-        <!-- PRODUCTOS SIMILARES -->
         <section class="similar-products">
 
             <div class="similar-header">
@@ -218,7 +199,6 @@
                 </a>
 
             </div>
-
 
             <div class="similar-grid">
 
@@ -283,7 +263,6 @@
     </div>
 
 </section>
-
 
 <style>
 
@@ -665,7 +644,6 @@
     font-weight: 800;
 }
 
-
 @media(max-width: 900px) {
 
     .product-detail-layout {
@@ -693,7 +671,6 @@
     }
 
 }
-
 
 @media(max-width: 600px) {
 
